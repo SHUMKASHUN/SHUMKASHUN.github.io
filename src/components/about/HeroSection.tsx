@@ -1,246 +1,66 @@
-import { Box, VStack, Text, useColorModeValue, Image, HStack, Container, Stack, Link, Flex, SimpleGrid, Heading, Tooltip } from '@chakra-ui/react'
+import { Box, VStack, Text, Image, HStack, Container, Stack, Link, Heading, Tooltip, Flex } from '@chakra-ui/react'
 import { motion } from 'framer-motion'
 import { withBase } from '@/utils/asset'
 import DynamicIcon from '../DynamicIcon'
+import ProfileDetails from './ProfileDetails'
+import ResearchTimeline from './ResearchTimeline'
 import { useTranslation } from 'react-i18next'
 import { heroSocialIcons } from '@/site.config'
 import { useLocalizedData } from '@/hooks/useLocalizedData'
 
 const MotionBox = motion(Box)
-const MotionText = motion(Text)
 
-interface ResearchItem {
-  lab: string
-  emoji: string
-  advisor?: string
-  focus: string
-  link: string
-}
-
-interface EducationItem {
-  course: string
-  institution: string
-  year: string
-}
-
-// Hero Section Component
 interface HeroSectionProps {
   title: string
   avatar: string
-  research?: ResearchItem[]
-  researchLogos?: Record<string, string>
-  education?: EducationItem[]
-  educationLogos?: Record<string, string>
 }
 
-const HeroSection = ({ title, avatar, research = [], researchLogos = {}, education = [], educationLogos = {} }: HeroSectionProps) => {
+const HeroSection = ({ title, avatar }: HeroSectionProps) => {
   const { t } = useTranslation()
-  const { siteOwner, siteConfig } = useLocalizedData()
-  const headingColor = useColorModeValue('gray.800', 'white')
-  const textColor = useColorModeValue('gray.600', 'gray.400')
-  const bg = useColorModeValue('gray.50', 'gray.900')
-  const accentBg = useColorModeValue('blue.50', 'blue.900')
+  const { siteOwner, siteConfig, experience, experienceTimeline, institutionLogos } = useLocalizedData()
+  const textColor = 'var(--secondary-text)'
 
   return (
     <Box
       w="full"
-      bg={bg}
+      bg="var(--bg-color)"
       py={[3, 4, 6]}
       mt={[2, 3, 4]}
     >
-      <Container maxW={["full", "full", "7xl"]} px={[2, 4, 8]}>
+      <Container maxW="page" px={[2, 4, 8]}>
         <Stack
-          direction={['column', 'column', 'row']}
-          spacing={[3, 4, 6]}
-          align="center"
+          direction={{ base: 'column', lg: 'row' }}
+          spacing={{ base: 5, lg: 7 }}
+          align={{ base: 'center', lg: 'start' }}
           justify="space-between"
         >
-          <VStack spacing={[2, 3]} align={['center', 'center', 'flex-start']} flex="1">
-            <MotionText
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.8 }}
+          <VStack spacing={[2, 3]} align={['center', 'center', 'flex-start']} w="full" minW={0} flex="1">
+            <Heading
               as="h1"
               fontSize={["lg", "xl", "3xl"]}
               fontWeight="bold"
-              color={headingColor}
               lineHeight="shorter"
-              mb={[1, 2, 3]}
-              display="flex"
-              alignItems="center"
-              gap={[1, 2]}
-              flexWrap={["wrap", "wrap", "nowrap"]}
+              letterSpacing="-0.015em"
               textAlign={["center", "center", "left"]}
               w="full"
-              sx={{
-                justifyContent: ["center", "center", "flex-start"]
-              }}
             >
-              <MotionText
-                as="span"
-                color="yellow.400"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ duration: 0.3 }}
-              >
+              <Text as="span" aria-hidden="true" color="var(--muted-blue)" fontFamily="mono" fontSize="0.72em" mr={2}>
                 $
-              </MotionText>
-              <MotionText
-                as="span"
-                initial={{ width: 0 }}
-                animate={{ width: "auto" }}
-                transition={{ duration: 0.5, delay: 0.1 }}
-                overflow="hidden"
-                whiteSpace="nowrap"
-                display="inline-block"
-              >
-                {t('hero.greeting')}{' '}
-              </MotionText>
-              <MotionText
-                as="span"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ duration: 0.2, delay: 0.6 }}
-                color="cyan.400"
-                fontFamily="mono"
-                display="flex"
-                alignItems="center"
-                gap={1}
-              >
-                <MotionText
-                  as="span"
-                  initial={{ width: 0 }}
-                  animate={{ width: "auto" }}
-                  transition={{ duration: 0.3, delay: 0.7 }}
-                  overflow="hidden"
-                  whiteSpace="nowrap"
-                >
-                  {siteOwner.name.display}
-                </MotionText>
-              </MotionText>
-            </MotionText>
-
-            <HStack
-              spacing={[1, 2]}
-              mb={[2, 3, 4]}
-              justify={['center', 'center', 'flex-start']}
-              flexWrap="wrap"
-              w="full"
-            >
-              <Text color="yellow.400" fontSize={["xs", "sm"]}>$</Text>
-              <Text fontSize={["xs", "sm"]} color={useColorModeValue('gray.600', 'gray.400')}>{t('hero.sometimesI')}</Text>
-              <Box h={["18px", "20px", "24px"]} overflow="hidden">
-                <MotionBox
-                  animate={{ y: [0, -18, -36, -54, -72, 0] }}
-                  transition={{
-                    duration: 8,
-                    times: [0, 0.15, 0.3, 0.45, 0.6, 0.75],
-                    repeat: Infinity,
-                    ease: "linear"
-                  }}
-                >
-                  {siteOwner.rotatingSubtitles.map((text, index) => (
-                    <Text
-                      key={index}
-                      h={["18px", "20px", "24px"]}
-                      color="cyan.400"
-                      fontWeight="bold"
-                      fontSize={["xs", "sm"]}
-                      fontFamily="mono"
-                    >
-                      {text}
-                    </Text>
-                  ))}
-                </MotionBox>
-              </Box>
-            </HStack>
-
-
-            <Box w="full" borderTop="1px dashed" borderColor={useColorModeValue('gray.200', 'gray.700')} />
-
-            {/* Research & Education compact section */}
-            {(research.length > 0 || education.length > 0) && (
-              <SimpleGrid columns={[1, 1, 2]} spacing={[3, 3, 4]} w="full">
-                {research.length > 0 && (
-                  <VStack align="start" spacing={2}>
-                    <Heading size="xs" color={textColor} textTransform="uppercase" letterSpacing="wider" fontSize="2xs">
-                      Current Research
-                    </Heading>
-                    {research.map((item, index) => {
-                      const logo = researchLogos[item.lab]
-                      return (
-                        <HStack key={index} spacing={2.5} p={2} borderRadius="md" w="full">
-                          {logo ? (
-                            <Image src={logo} alt={item.lab} w="28px" h="28px" borderRadius="sm" objectFit="contain" flexShrink={0} />
-                          ) : (
-                            <Flex w="28px" h="28px" borderRadius="sm" bg={accentBg} align="center" justify="center" flexShrink={0}>
-                              <Text fontSize="sm">{item.emoji}</Text>
-                            </Flex>
-                          )}
-                          <VStack align="start" spacing={0} flex={1}>
-                            <Text fontSize={["xs", "sm"]} fontWeight="medium" lineHeight="short" color={headingColor}>{item.lab}</Text>
-                            <Text fontSize="2xs" color={textColor} lineHeight="short" noOfLines={1}>
-                              {item.advisor ? `w/ ${item.advisor}` : item.focus}
-                            </Text>
-                          </VStack>
-                        </HStack>
-                      )
-                    })}
-                  </VStack>
-                )}
-                {education.length > 0 && (
-                  <VStack align="start" spacing={2}>
-                    <Heading size="xs" color={textColor} textTransform="uppercase" letterSpacing="wider" fontSize="2xs">
-                      Education
-                    </Heading>
-                    {education.map((item, index) => {
-                      const logo = educationLogos[item.institution]
-                      return (
-                        <HStack key={index} spacing={2.5} p={2} borderRadius="md" w="full">
-                          {logo ? (
-                            <Image src={logo} alt={item.institution} w="28px" h="28px" borderRadius="sm" objectFit="contain" flexShrink={0} />
-                          ) : (
-                            <Flex w="28px" h="28px" borderRadius="sm" bg={accentBg} align="center" justify="center" flexShrink={0}>
-                              <Text fontSize="sm" fontWeight="bold" color="blue.500">{item.institution.charAt(0)}</Text>
-                            </Flex>
-                          )}
-                          <VStack align="start" spacing={0} flex={1}>
-                            <Text fontSize={["xs", "sm"]} fontWeight="medium" lineHeight="short" color={headingColor}>{item.course}</Text>
-                            <Text fontSize="2xs" color={textColor} lineHeight="short">{item.institution} · {item.year}</Text>
-                          </VStack>
-                        </HStack>
-                      )
-                    })}
-                  </VStack>
-                )}
-              </SimpleGrid>
-            )}
-
-            <Box w="full" borderTop="1px dashed" borderColor={useColorModeValue('gray.200', 'gray.700')} />
-
-            {/* Welcome + contact */}
-            <Flex w="full" direction={['column', 'column', 'row']} align={['center', 'center', 'center']} gap={[2, 2, 4]}>
-              <Text fontSize="xs" color={textColor} lineHeight="tall" textAlign={['center', 'center', 'left']} flex={1} fontStyle="italic">
-                {siteConfig.tagline ?? ''}
               </Text>
-              <HStack spacing={2} flexShrink={0}>
-                <Link href={`mailto:${siteOwner.contact.academicEmail}`} isExternal _hover={{ textDecoration: 'none' }}>
-                  <HStack spacing={1.5} color={textColor} transition="all 0.15s" _hover={{ color: 'cyan.400' }}>
-                    <DynamicIcon name="FaEnvelope" boxSize={3.5} />
-                    <Text fontSize="xs" fontFamily="mono">email</Text>
-                  </HStack>
-                </Link>
-                <Text color={textColor} opacity={0.2}>/</Text>
-                <Link href={siteOwner.social.linkedin} isExternal _hover={{ textDecoration: 'none' }}>
-                  <HStack spacing={1.5} color={textColor} transition="all 0.15s" _hover={{ color: 'cyan.400' }}>
-                    <DynamicIcon name="FaLinkedin" boxSize={3.5} />
-                    <Text fontSize="xs" fontFamily="mono">linkedin</Text>
-                  </HStack>
-                </Link>
-              </HStack>
-            </Flex>
+              {t('hero.greeting')} {siteOwner.name.display}
+            </Heading>
+
+            <Box w="full" borderTop="1px dashed" borderColor="var(--border-color)" />
+
+            <ProfileDetails
+              education={experience.education.courses}
+              experience={experienceTimeline}
+              logos={institutionLogos}
+            />
+
           </VStack>
           <MotionBox
+            flexShrink={0}
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.5 }}
@@ -256,12 +76,12 @@ const HeroSection = ({ title, avatar, research = [], researchLogos = {}, educati
               {/* Social icons row below avatar */}
               <HStack spacing={[1, 1.5]} justify="center">
                 {heroSocialIcons.map((item) => (
-                  <Tooltip key={item.label} label={item.label} fontSize="xs" hasArrow placement="bottom" openDelay={200} fontFamily="mono">
+                  <Tooltip key={item.label} label={item.label} fontSize="xs" hasArrow placement="bottom" openDelay={200}>
                     <Link href={item.href} isExternal _hover={{ textDecoration: 'none' }}>
                       <Box
                         p={1.5}
                         cursor="pointer"
-                        color={useColorModeValue('gray.400', 'gray.500')}
+                        color={textColor}
                         transition="all 0.2s"
                         _hover={{ color: item.color, transform: 'scale(1.2)' }}
                       >
@@ -270,6 +90,33 @@ const HeroSection = ({ title, avatar, research = [], researchLogos = {}, educati
                     </Link>
                   </Tooltip>
                 ))}
+              </HStack>
+              <HStack spacing={4} justify="center">
+                <Link
+                  href={`mailto:${siteOwner.contact.academicEmail}`}
+                  display="inline-flex"
+                  alignItems="center"
+                  gap={1.5}
+                  color={textColor}
+                  fontSize="xs"
+                  _hover={{ color: 'var(--accent-color)' }}
+                >
+                  <DynamicIcon name="FaEnvelope" boxSize={3.5} aria-hidden="true" />
+                  Email
+                </Link>
+                <Link
+                  href={siteOwner.social.linkedin}
+                  isExternal
+                  display="inline-flex"
+                  alignItems="center"
+                  gap={1.5}
+                  color={textColor}
+                  fontSize="xs"
+                  _hover={{ color: 'var(--accent-color)' }}
+                >
+                  <DynamicIcon name="FaLinkedin" boxSize={3.5} aria-hidden="true" />
+                  LinkedIn
+                </Link>
               </HStack>
               {((siteConfig.pets ?? []) as { name: string; emoji: string; image: string }[]).length > 0 && (
                 <HStack spacing={[4, 5]} justify="center">
@@ -292,6 +139,15 @@ const HeroSection = ({ title, avatar, research = [], researchLogos = {}, educati
             </VStack>
           </MotionBox>
         </Stack>
+
+        <Box w="full" id="research" scrollMarginTop="88px" mt={[6, 8, 10]}>
+          <Flex align="center" gap={3} mb={[3, 4]}>
+            <Box h="2px" w="20px" bg="var(--muted-blue)" borderRadius="full" flexShrink={0} />
+            <Heading size="md" fontWeight="semibold">{t('nav.research')}</Heading>
+            <Box flex="1" h="1px" bg="var(--border-color)" />
+          </Flex>
+          <ResearchTimeline />
+        </Box>
       </Container>
     </Box>
   )

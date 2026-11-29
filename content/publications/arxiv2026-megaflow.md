@@ -5,8 +5,10 @@ authors: [Lei Zhang, Mouxiang Chen, Ruisheng Cao, Jiawei Chen, Fan Zhou, Yiheng 
 venue: arXiv 2026
 venueType: preprint
 year: 2026
-month: Jan
+specialBadges: [Qwen]
+date: "2026-01"
 status: preprint
+citations: 9
 featuredImage: /paperFigures/megaflow.png
 keywords: [Agents, Systems, Distributed Orchestration, Infrastructure]
 links:

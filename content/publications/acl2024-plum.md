@@ -1,11 +1,14 @@
 ---
 id: acl2024-plum
 title: "Plum: Prompt Learning using Metaheuristic"
-authors: [Rui Pan, Shuo Xing, Shizhe Diao, Wenhe Sun, Xiang Liu, Kashun Shum, Renjie Pi, Jipeng Zhang, Tong Zhang]
+authors: [Rui Pan, Shuo Xing, Shizhe Diao, Wenhe Sun, Xiang Liu, KaShun Shum, Jipeng Zhang, Renjie Pi, Tong Zhang]
 venue: ACL 2024
 venueType: conference
 year: 2024
+coFirstAuthors: [Rui Pan, Shuo Xing, Shizhe Diao, Wenhe Sun]
+date: "2024-08"
 status: published
+citations: 59
 featuredImage: /paperFigures/Plum.png
 keywords: [Prompt Learning]
 links:

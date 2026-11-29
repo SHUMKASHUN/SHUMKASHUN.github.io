@@ -1,5 +1,5 @@
 import React from 'react'
-import { Box, VStack, HStack, Text, useColorModeValue, Flex, Popover, PopoverTrigger, PopoverContent, PopoverArrow, PopoverBody, Container, Heading } from '@chakra-ui/react'
+import { Box, VStack, HStack, Text, Link, useColorModeValue, Flex, Popover, PopoverTrigger, PopoverContent, PopoverArrow, PopoverBody, Container, Heading } from '@chakra-ui/react'
 import { useTranslation } from 'react-i18next'
 import DynamicIcon from './DynamicIcon'
 import type { Award } from '../types'
@@ -57,23 +57,25 @@ const AwardRow = ({ award }: { award: Award }) => {
       _hover={award.egg ? { pl: 1 } : undefined}
     >
       <Box mt="2px" flexShrink={0}>
-        <DynamicIcon name={iconFor(award)} boxSize={3.5} color={kindColor} />
+        <DynamicIcon name={iconFor(award)} boxSize={4} color={kindColor} />
       </Box>
       <Box flex={1} minW={0}>
-        <Text fontSize="xs" fontWeight="medium" color={titleColor} lineHeight="short">
-          {award.title}
+        <Text fontSize="sm" fontWeight="medium" color={titleColor} lineHeight="short">
+          {award.link ? (
+            <Link href={award.link} isExternal _hover={{ color: 'var(--accent-color)', textDecoration: 'underline' }}>{award.title}</Link>
+          ) : award.title}
         </Text>
         <HStack spacing={2} mt={0.5} flexWrap="wrap">
           {award.org && (
-            <Text fontSize="2xs" color={mutedColor}>{award.org}</Text>
+            <Text fontSize="xs" color={mutedColor}>{award.org}</Text>
           )}
         </HStack>
       </Box>
       <VStack spacing={0.5} align="end" flexShrink={0}>
-        <Text fontSize="2xs" fontFamily="mono" color={mutedColor} whiteSpace="nowrap">
+        <Text fontSize="xs" color={mutedColor} whiteSpace="nowrap">
           {award.date}
         </Text>
-        <Text fontSize="2xs" fontFamily="mono" color={kindColor} textTransform="uppercase" letterSpacing="wide">
+        <Text fontSize="xs" color={kindColor} textTransform="uppercase" letterSpacing="wide">
           {t(meta.labelKey)}
         </Text>
       </VStack>
@@ -96,7 +98,7 @@ const AwardRow = ({ award }: { award: Award }) => {
           <PopoverBody py={3} px={4}>
             <HStack spacing={2} mb={2}>
               <DynamicIcon name={iconFor(award)} boxSize={3} color="cyan.400" />
-              <Text fontSize="xs" fontFamily="mono" color="cyan.400" fontWeight="semibold">
+              <Text fontSize="xs" color="cyan.400" fontWeight="semibold">
                 Easter Egg
               </Text>
             </HStack>
@@ -117,7 +119,7 @@ const AccomplishmentsTerminal: React.FC = () => {
   const { awards } = useLocalizedData()
   const sortedAwards = [...awards].sort((a, b) => b.date.localeCompare(a.date))
   return (
-    <Container maxW={["full", "full", "7xl"]} px={[2, 4, 8]}>
+    <Container maxW="page" px={[2, 4, 8]}>
       <Heading size={["sm", "md"]} mb={3}>{t('about.awardsAndHonors')}</Heading>
       <Text fontSize="xs" color={useColorModeValue('gray.500', 'gray.400')} mb={4}>
         {sortedAwards.length} {t('about.awardsSpanning')} {new Set(sortedAwards.map(a => a.kind)).size} {t('about.categories')}

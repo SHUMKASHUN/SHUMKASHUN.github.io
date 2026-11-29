@@ -1,11 +1,13 @@
 ---
 id: arxiv2025-misleading-chartqa
 title: "Unmasking Deceptive Visuals: Benchmarking Multimodal Large Language Models on Misleading Chart Question Answering"
-authors: [Zixin Chen, Sicheng Song, Kashun Shum, Yanna Lin, Rui Sheng, Huamin Qu]
+authors: [Zixin Chen, Sicheng Song, KaShun Shum, Yanna Lin, Rui Sheng, Huamin Qu]
 venue: EMNLP 2025
 venueType: conference
 year: 2025
-status: preprint
+date: "2025-11"
+status: published
+citations: 26
 featuredImage: /paperFigures/misleading.png
 keywords: [Benchmark, Multimodal LLM, Misleading ChartQA]
 links:

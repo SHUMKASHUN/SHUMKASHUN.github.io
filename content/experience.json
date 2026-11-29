@@ -2,30 +2,39 @@
   "education": {
     "courses": [
       {
-        "course": "PhD in Computer Science and Engineering",
+        "course": "PhD in Computer Science & Engineering",
         "institution": "The Hong Kong University of Science and Technology",
-        "year": "2024-Present",
+        "year": "2024-2027 (est.)",
         "start": "2024-09-01",
+        "end": "2027-01",
+        "endEstimated": true,
+        "advisor": "Prof. Junxian He",
+        "advisorUrl": "https://jxhe.github.io/",
         "details": [
-          "CGA: 4.06/4.3 (Top 1%)"
+          "CGA 4.0 / 4.3 · Top 1%"
         ],
         "honors": [
-          "Hong Kong PhD Fellowship (HKPFS)",
-          "HKUST RedBird PhD Scholarship"
+          "HKPFS · Top 200 / 4000+ applicants",
+          "RedBird PhD Scholarship"
         ]
       },
       {
-        "course": "MPhil in Computer Science and Engineering",
+        "course": "MPhil in Computer Science & Engineering",
         "institution": "The Hong Kong University of Science and Technology",
         "year": "2022-2024",
         "start": "2022-09-01",
-        "end": "2024-08-31",
+        "end": "2024-09",
+        "advisor": "Prof. Tong Zhang",
+        "advisorUrl": "https://www.tongzhang-ml.org/",
+        "details": [
+          "CGA 4.06 / 4.3 · Top 1%"
+        ],
         "honors": [
           "Postgraduate Studentship (PGS)"
         ]
       },
       {
-        "course": "BSc in Data Science and Technology",
+        "course": "BSc in Data Science & Technology",
         "institution": "The Hong Kong University of Science and Technology",
         "year": "2018-2022",
         "start": "2018-09-01",
@@ -37,45 +46,104 @@
     ]
   },
   "reviewing": [
-    { "venue": "NeurIPS 2025", "role": "Reviewer" },
-    { "venue": "ICLR 2025", "role": "Reviewer" },
-    { "venue": "ACL ARR 2024", "role": "Reviewer" },
-    { "venue": "ACL 2023", "role": "Reviewer" },
-    { "venue": "EMNLP 2023", "role": "Reviewer" },
-    { "venue": "ICML 2026", "role": "Reviewer" },
-    { "venue": "ICLR 2026", "role": "Reviewer" },
-    { "venue": "NeurIPS 2026", "role": "Reviewer" },
-    { "venue": "ARR 2026", "role": "Reviewer" }
+    {
+      "venue": "ICML 2027",
+      "role": "Reviewer"
+    },
+    {
+      "venue": "ICLR 2027",
+      "role": "Reviewer"
+    },
+    {
+      "venue": "NeurIPS 2025",
+      "role": "Reviewer"
+    },
+    {
+      "venue": "ICLR 2025",
+      "role": "Reviewer"
+    },
+    {
+      "venue": "ACL ARR 2024",
+      "role": "Reviewer"
+    },
+    {
+      "venue": "ACL 2023",
+      "role": "Reviewer"
+    },
+    {
+      "venue": "EMNLP 2023",
+      "role": "Reviewer"
+    },
+    {
+      "venue": "ICML 2026",
+      "role": "Gold Reviewer"
+    },
+    {
+      "venue": "ICLR 2026",
+      "role": "Reviewer"
+    },
+    {
+      "venue": "NeurIPS 2026",
+      "role": "Reviewer"
+    },
+    {
+      "venue": "ACL ARR 2026",
+      "role": "Area Chair"
+    }
   ],
   "timeline": [
     {
-      "title": "Research Intern",
-      "company": "Qwen Team",
-      "companyUrl": "https://github.com/QwenLM",
-      "location": "Beijing, China",
-      "start": "2025-04-24",
+      "title": "Research Scientist Intern",
+      "company": "NVIDIA",
+      "companyUrl": "https://research.nvidia.com/labs/adlr/",
+      "location": "Santa Clara, CA",
+      "start": "2026-05",
+      "end": "2026-09",
       "category": "industry",
       "roleType": "intern",
-      "isCurrent": true,
-      "summary": "Focus: code agents with multi-turn reinforcement learning.",
-      "highlights": [
-        "Conducting research on code agents especially in multi-turn reinforcement learning.",
-        "Training SOTA agentic coding models, contributed in Qwen3-Coder series."
-      ]
+      "summary": "Scaled coding-related pre-training and mid-training data by synthesizing code execution traces and world-model traces for Nemotron 3.5 / 4.",
+      "highlights": [],
+      "featured": {
+        "organization": "NVIDIA · Nemotron Pre-training Team",
+        "emphasis": [
+          "Nemotron 3.5 / 4"
+        ]
+      }
     },
     {
-        "title": "Teaching Assistant",
-        "company": "The Hong Kong University of Science and Technology",
-        "location": "Hong Kong, China",
-        "start": "2026-02-01",
-        "category": "academic",
-        "roleType": "teaching",
-        "isCurrent": true,
-        "summary": "COMP 5212: Machine Learning (PG)",
-        "highlights": [
-            "Supported postgraduate machine learning teaching in Spring 2026 teached by Prof. Junxian He.",
-            "Assisted with assignment creation, grading, and student questions."
+      "title": "Research Scientist Intern",
+      "company": "Qwen Team, Alibaba",
+      "companyUrl": "https://github.com/QwenLM",
+      "location": "Beijing",
+      "start": "2025-04-24",
+      "end": "2026-05",
+      "category": "industry",
+      "roleType": "intern",
+      "summary": "Core contributor to Qwen3-Coder Max/Flash/Next and Qwen 3.5/3.6 coding, focusing on post-training (SFT & RL) for software-engineering tasks. Designed cross-scaffold agent benchmarks, curated real-world user coding training data, and constructed reward models.",
+      "highlights": [
+        "Researched code agents with an emphasis on multi-turn reinforcement learning.",
+        "Trained agentic coding models and contributed to the Qwen3-Coder series."
+      ],
+      "featured": {
+        "emphasis": [
+          "Core contributor to Qwen3-Coder Max/Flash/Next and Qwen 3.5/3.6",
+          "post-training (SFT & RL)"
         ]
+      }
+    },
+    {
+      "title": "Teaching Assistant",
+      "company": "The Hong Kong University of Science and Technology",
+      "location": "Hong Kong, China",
+      "start": "2026-02-01",
+      "category": "academic",
+      "roleType": "teaching",
+      "summary": "COMP 5212: Machine Learning (PG)",
+      "highlights": [
+        "Supported postgraduate machine learning teaching in Spring 2026 teached by Prof. Junxian He.",
+        "Assisted with assignment creation, grading, and student questions."
+      ],
+      "end": "2026-05-31"
     },
     {
       "title": "Teaching Assistant",
@@ -103,7 +171,12 @@
       "highlights": [
         "Supported postgraduate machine learning teaching in Spring 2024 teached by Prof. Junxian He.",
         "Assisted with assignment creation, grading, and student questions."
-      ]
+      ],
+      "award": {
+        "label": "Best PGTA · Honorable Mention",
+        "detail": "Outstanding PGTA Honorable Mention, Professor Samuel Chanson Best PGTA Award (2023-24), HKUST CSE",
+        "url": "https://cse.hkust.edu.hk/News/UGTA_PGTA_AE2024/"
+      }
     },
     {
       "title": "Teaching Assistant",
@@ -120,19 +193,23 @@
       ]
     },
     {
-      "title": "Natural Language Processing Intern",
+      "title": "Research NLP Intern",
       "company": "Search and Strategy Department, Baidu China Co., Ltd.",
-      "location": "Beijing, China",
+      "companyUrl": "https://home.baidu.com/home/index/company",
+      "location": "Beijing",
       "start": "2021-06-01",
       "end": "2021-09-30",
       "category": "industry",
       "roleType": "intern",
-      "summary": "Worked on e-commerce shopping search ranking and query-document matching.",
+      "summary": "Optimized query–document correlation and search ranking using query semantic understanding.",
       "highlights": [
         "Designed and developed search algorithms under e-commerce shopping scenarios.",
         "Optimized Query-Doc correlation calculation and ranking using semantic understanding techniques.",
         "Improved ERNIE-based retrieval adaptation to goods' property information, raising recall at 90 precision from 82.6% to 88.9%."
-      ]
+      ],
+      "featured": {
+        "organization": "Search and Strategy Department, Baidu"
+      }
     }
   ]
 }

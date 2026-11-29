@@ -1,17 +1,19 @@
 ---
 id: arxiv2026-qwen3-coder-next
 title: "Qwen3-Coder-Next Technical Report"
-authors: [Ruisheng Cao, Mouxiang Chen, Jiawei Chen, Zeyu Cui, Yunlong Feng, Binyuan Hui, Yuheng Jing, Kaixin Li, Mingze Li, Junyang Lin, Zeyao Ma, Kashun Shum, Xuwu Wang, Jinxi Wei, Jiaxi Yang, Jiajun Zhang, Lei Zhang, Zongmeng Zhang, Wenting Zhao, Fan Zhou]
+authors: [Ruisheng Cao, Mouxiang Chen, Jiawei Chen, Zeyu Cui, Yunlong Feng, Binyuan Hui, Yuheng Jing, Kaixin Li, Mingze Li, Junyang Lin, Zeyao Ma, KaShun Shum, Xuwu Wang, Jinxi Wei, Jiaxi Yang, Jiajun Zhang, Lei Zhang, Zongmeng Zhang, Wenting Zhao, Fan Zhou]
 venue: arXiv 2026
 venueType: preprint
 year: 2026
-month: Mar
+date: "2026-03"
 status: preprint
+citations: 241
+selected: true
 featuredImage: /paperFigures/qwen3-coder-next.png
 keywords: [Coding Agents, Reinforcement Learning, Open-weight Models]
 links:
   paper: "https://arxiv.org/abs/2603.00729"
-specialBadges: [Qwen]
+specialBadges: [Qwen, Core Contributor]
 emoji: "🤖"
 ---
 

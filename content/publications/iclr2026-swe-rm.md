@@ -1,11 +1,16 @@
 ---
 id: iclr2026-swe-rm
 title: "SWE-RM: Execution-free Feedback for Software Engineering Agents"
-authors: [KaShun SHUM, Binyuan Hui, Jiawei Chen, Lei Zhang, X. W., Jiaxi Yang, Yuzhen Huang, Junyang Lin, Junxian He]
+authors: [KaShun Shum, Binyuan Hui, Jiawei Chen, Lei Zhang, X. W., Jiaxi Yang, Yuzhen Huang, Junyang Lin, Junxian He]
 venue: ICLR 2026
 venueType: conference
 year: 2026
+specialBadges: [Qwen]
+coFirstAuthors: [KaShun Shum, Binyuan Hui]
+date: "2026-04"
 status: published
+citations: 33
+selected: true
 featuredImage: /paperFigures/swe-rm.png
 keywords: [Coding Agents, Reward Models, Test-time Scaling, Reinforcement Learning]
 links:

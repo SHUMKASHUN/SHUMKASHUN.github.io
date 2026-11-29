@@ -309,6 +309,7 @@ const PublicationsTerminal: React.FC<PublicationsTerminalProps> = ({ embedded = 
             <Box
               px={4}
               py={3}
+              fontFamily="body"
               bg={isDark ? 'rgba(0,0,0,0.2)' : 'rgba(0,0,0,0.03)'}
               borderBottom={`1px solid ${termBorder}`}
             >
@@ -352,6 +353,7 @@ const PublicationsTerminal: React.FC<PublicationsTerminalProps> = ({ embedded = 
             px={4}
             py={3}
             bg={termBg}
+            fontFamily="body"
             borderBottom={`1px solid ${termBorder}`}
           >
             <Flex gap={2} align="center" flexWrap="wrap">
@@ -365,8 +367,7 @@ const PublicationsTerminal: React.FC<PublicationsTerminalProps> = ({ embedded = 
                 bg={isDark ? 'rgba(0,0,0,0.2)' : 'white'}
                 border={`1px solid ${termBorder}`}
                 color={termText}
-                _placeholder={{ color: termSecondary }}
-                fontFamily="mono"
+                _placeholder={{ color: termSecondary, fontFamily: 'mono' }}
               />
               
               <Select
@@ -377,7 +378,6 @@ const PublicationsTerminal: React.FC<PublicationsTerminalProps> = ({ embedded = 
                 bg={isDark ? 'rgba(0,0,0,0.2)' : 'white'}
                 border={`1px solid ${termBorder}`}
                 color={termText}
-                fontFamily="mono"
               >
                 <option value="all">All Years</option>
                 {availableYears.map(year => (
@@ -393,7 +393,6 @@ const PublicationsTerminal: React.FC<PublicationsTerminalProps> = ({ embedded = 
                 bg={isDark ? 'rgba(0,0,0,0.2)' : 'white'}
                 border={`1px solid ${termBorder}`}
                 color={termText}
-                fontFamily="mono"
               >
                 <option value="all">All Venues</option>
                 <option value="conference">Conferences</option>
@@ -417,6 +416,7 @@ const PublicationsTerminal: React.FC<PublicationsTerminalProps> = ({ embedded = 
           <Box
             bg={termBg}
             color={termText}
+            fontFamily="body"
             maxH={embedded ? "900px" : "70vh"}
             overflowY="auto"
             sx={{
@@ -847,7 +847,6 @@ const PublicationsTerminal: React.FC<PublicationsTerminalProps> = ({ embedded = 
           border={`1px solid ${termBorder}`}
           justify="space-between"
           fontSize="xs"
-          fontFamily="mono"
           flexWrap="wrap"
           gap={2}
         >

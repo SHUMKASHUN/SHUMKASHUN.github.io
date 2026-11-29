@@ -1,25 +1,41 @@
 :root {
-  --bg-color: #f8f9fa;
-  --text-color: #212529;
-  --accent-color: #3a86ff;
-  --accent-light: rgba(58, 134, 255, 0.1);
-  --secondary-text: #6c757d;
-  --border-color: #dee2e6;
-  --card-bg: #ffffff;
-  --header-bg: #f1f3f5;
-  --hover-color: #e9ecef;
+  --bg-color: #f0f3f7;
+  --card-bg: #fbfcfe;
+  --heading-color: #182c45;
+  --text-color: #293748;
+  --secondary-text: #4f5e6f;
+  --muted-blue: #48637f;
+  --accent-color: #245b94;
+  --accent-light: rgba(36, 91, 148, 0.1);
+  --border-color: #d4dde7;
+  --header-bg: #eaf0f5;
+  --hover-color: #e6edf4;
+  --timeline-academia: #245b94;
+  --timeline-industry: #6e9bc6;
+  --tag-paper: #245b94;
+  --tag-release: #1f7a5c;
+  --tag-milestone: #a8631a;
+  --tag-milestone-bg: rgba(168, 99, 26, 0.1);
 }
 
 [data-theme='dark'] {
-  --bg-color: #0d1117;
-  --text-color: #c9d1d9;
-  --accent-color: #58a6ff;
-  --accent-light: rgba(88,166,255,0.15);
-  --secondary-text: #8b949e;
-  --border-color: #30363d;
-  --card-bg: #161b22;
-  --header-bg: #161b22;
-  --hover-color: #21262d;
+  --bg-color: #0f141b;
+  --card-bg: #171e28;
+  --heading-color: #e2ebf7;
+  --text-color: #d5dfe9;
+  --secondary-text: #a9b8c8;
+  --muted-blue: #9cb2cd;
+  --accent-color: #9cc7f2;
+  --accent-light: rgba(156, 199, 242, 0.15);
+  --border-color: #354152;
+  --header-bg: #232c39;
+  --hover-color: #273343;
+  --timeline-academia: #9cc7f2;
+  --timeline-industry: #6a8fb5;
+  --tag-paper: #9cc7f2;
+  --tag-release: #7fcfae;
+  --tag-milestone: #e8b273;
+  --tag-milestone-bg: rgba(232, 178, 115, 0.14);
 }
 
 * {
@@ -29,7 +45,7 @@
 }
 
 body {
-  font-family: "SF Mono", Consolas, "Liberation Mono", Menlo, monospace;
+  font-family: var(--chakra-fonts-body);
   line-height: 1.6;
   color: var(--text-color);
   background-color: var(--bg-color);

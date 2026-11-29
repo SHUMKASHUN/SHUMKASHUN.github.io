@@ -53,6 +53,9 @@ export interface Experience {
       year: string
       start?: string
       end?: string
+      endEstimated?: boolean
+      advisor?: string
+      advisorUrl?: string
       details?: string[]
       honors?: string[]
     }[]
@@ -92,6 +95,12 @@ export interface ExperienceEntry {
   summary?: string
   highlights: string[]
   isCurrent?: boolean
+  /** An award earned in this role, shown as a badge next to the title */
+  award?: { label: string; detail?: string; url?: string }
+  featured?: {
+    organization?: string
+    emphasis?: string[]
+  }
 }
 
 export interface JourneyPhase {
@@ -173,6 +182,14 @@ export interface Publication {
   coFirstAuthors?: string[]
   emoji?: string
   featuredImage?: string
+  /** "YYYY-MM": venue date for published papers, arXiv date for preprints; used for sorting */
+  date?: string
+  /** Shown on the homepage "Selected Publications" list by default */
+  selected?: boolean
+  /** What the * on coFirstAuthors means when it is not "Equal contribution" (e.g. "Core contributors") */
+  coFirstLabel?: string
+  /** Replaces the author list when it is too long to print (e.g. 500+ authors) */
+  authorsNote?: string
 }
 
 export interface Award {

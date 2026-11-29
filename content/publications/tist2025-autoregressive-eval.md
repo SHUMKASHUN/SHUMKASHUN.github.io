@@ -5,13 +5,15 @@ authors: [Jipeng Zhang, Rui Pan, Yuzheng Hu, KaShun Shum, Guanyu Yao, Xiang Liu,
 venue: TIST 2025
 venueType: journal
 year: 2025
+date: "2025-12"
 status: published
 featuredImage: /paperFigures/an-auto.png
 keywords: [LLM Evaluation, Autoregressive Evaluation, Natural Language Generation]
 links:
   paper: "https://repository.hkust.edu.hk/ir/Record/1783.1-166826"
+  code: "https://github.com/OptimalScale/LMFlowBenchmark"
+coFirstAuthors: [Jipeng Zhang, Rui Pan, Yuzheng Hu, KaShun Shum]
 isFirstAuthor: true
-coFirstAuthors: [Jipeng Zhang, Rui Pan, Yuzheng Hu]
 emoji: "📈"
 ---
 

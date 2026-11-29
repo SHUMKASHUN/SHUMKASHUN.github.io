@@ -17,6 +17,8 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
 
   const navItems = [
     { id: 'home', label: t('nav.home') },
+    { id: 'research', label: t('nav.research') },
+    { id: 'updates', label: t('nav.updates') },
     { id: 'publications', label: t('nav.publications') },
     { id: 'journey', label: t('nav.experience') },
     { id: 'awards', label: t('about.awardsAndHonors') },
@@ -33,7 +35,7 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
   }
 
   return (
-    <Box minH="100vh" w="100vw" className={colorMode === 'dark' ? 'dark-theme' : ''}>
+    <Box minH="100vh" w="full" className={colorMode === 'dark' ? 'dark-theme' : ''}>
       <Box
         as="nav"
         py={4}

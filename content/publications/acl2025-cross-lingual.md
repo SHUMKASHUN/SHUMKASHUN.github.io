@@ -1,11 +1,15 @@
 ---
 id: icml2025-preselect
 title: "Predictive data selection: The data that predicts is the data that teaches"
-authors: [Kashun Shum, Yuzhen Huang, Hongjian Zou, Qi Ding, Yixuan Liao, Xiaoxin Chen, Qian Liu, Junxian He]
+authors: [KaShun Shum, Yuzhen Huang, Hongjian Zou, Qi Ding, Yixuan Liao, Xiaoxin Chen, Qian Liu, Junxian He]
 venue: ICML 2025
 venueType: conference
 year: 2025
+coFirstAuthors: [KaShun Shum, Yuzhen Huang]
+date: "2025-07"
 status: published
+citations: 24
+selected: true
 featuredImage: /paperFigures/preselect.png
 keywords: [Pre-training, Data Selection]
 links:

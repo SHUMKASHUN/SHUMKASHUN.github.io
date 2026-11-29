@@ -1,0 +1,146 @@
+{
+  "heading": "Research Trajectory",
+  "eras": [
+    {
+      "label": "Academia",
+      "sub": "2021 – 24 · HKUST",
+      "from": 0,
+      "to": 2,
+      "tone": "academia"
+    },
+    {
+      "label": "Industry",
+      "sub": "2024 – now · Qwen · NVIDIA",
+      "from": 3,
+      "to": 6,
+      "tone": "industry"
+    }
+  ],
+  "phases": [
+    {
+      "period": "2021",
+      "title": "Text Generation",
+      "summary": "First research project as an undergrad: diverse yet coherent text generation with a transformer-based latent GAN.",
+      "works": [
+        {
+          "name": "TILGAN",
+          "venue": "ACL '21",
+          "pub": "acl2021-tilgan"
+        }
+      ]
+    },
+    {
+      "period": "2023 – 24",
+      "title": "Prompt Optimization",
+      "summary": "Choosing what the model sees in context: automatically building and selecting chain-of-thought exemplars, and searching prompts with metaheuristics.",
+      "works": [
+        {
+          "name": "Automate-CoT",
+          "venue": "EMNLP '23",
+          "pub": "emnlp2023-automate-cot"
+        },
+        {
+          "name": "Plum",
+          "venue": "ACL '24",
+          "pub": "acl2024-plum"
+        }
+      ]
+    },
+    {
+      "period": "2024",
+      "title": "LLM Trustworthiness",
+      "summary": "Making models know what they don't know: calibrated distillation, hallucination data for RAG, and better evaluation.",
+      "works": [
+        {
+          "name": "FIRST",
+          "venue": "EMNLP '24",
+          "pub": "emnlp2024-first"
+        },
+        {
+          "name": "RAGTruth",
+          "venue": "ACL '24",
+          "pub": "acl2024-ragtruth"
+        },
+        {
+          "name": "LMFlow-Eval",
+          "venue": "ACM TIST '25",
+          "pub": "tist2025-autoregressive-eval"
+        }
+      ]
+    },
+    {
+      "period": "2024",
+      "title": "Training Infrastructure",
+      "summary": "Open-source systems for finetuning foundation models and for orchestrating large-scale agentic rollouts.",
+      "works": [
+        {
+          "name": "LMFlow",
+          "venue": "NAACL '24",
+          "note": "Best Paper · 8.5k★",
+          "pub": "naacl2024-lmflow"
+        },
+        {
+          "name": "MegaFlow",
+          "venue": "Preprint",
+          "pub": "arxiv2026-megaflow"
+        }
+      ]
+    },
+    {
+      "period": "2025",
+      "title": "Pre-training",
+      "summary": "Data selection for pre-training: keep the data whose loss predicts downstream ability, scored by a lightweight fastText model.",
+      "works": [
+        {
+          "name": "PreSelect",
+          "venue": "ICML '25",
+          "pub": "icml2025-preselect"
+        }
+      ]
+    },
+    {
+      "period": "2025 – 2026",
+      "title": "Post-training · Agentic Coding",
+      "summary": "At Qwen: execution-free reward models for SWE agents, plus SFT & RL data for Qwen3-Coder and Qwen 3.5 / 3.6 coding.",
+      "works": [
+        {
+          "name": "SWE-RM",
+          "venue": "ICLR '26",
+          "pub": "iclr2026-swe-rm"
+        },
+        {
+          "name": "Qwen3-Coder",
+          "venue": "Tech Report",
+          "pub": "arxiv2026-qwen3-coder-next"
+        },
+        {
+          "name": "Qwen 3.5 / 3.6 Coding",
+          "venue": "Blog",
+          "pub": "blog2026-qwen3-5"
+        }
+      ]
+    },
+    {
+      "period": "2026 — now",
+      "title": "Mid-training",
+      "summary": "At NVIDIA: synthesizing code-execution and world-model traces to prime base models for agentic post-training.",
+      "works": [
+        {
+          "name": "Midtraining Recipe",
+          "venue": "arXiv '26",
+          "pub": "arxiv2026-agentic-midtraining"
+        },
+        {
+          "name": "Nemotron 3.5",
+          "venue": "Tech Report",
+          "pub": "arxiv2026-nemotron-3-5"
+        }
+      ]
+    }
+  ],
+  "focus": [
+    "My research focuses on **data-centric model training**: I study *what data* a model should learn from across the different stages of large language model training — pre-training, mid-training and post-training — and how to **select & filter**, **synthesize** and **verify** it, so that capabilities like reasoning and agentic coding are learned from the data itself. I believe *data is the most important part of intelligence*.",
+    "I am a **core contributor** to industrial frontier model development, including the **Qwen** model series at Qwen Team and the **Nemotron 3.5** series at NVIDIA."
+  ],
+  "hobbies": "I like building things end to end: front-end (Vue), back-end (Django), penetration testing (web & crypto exploits), and embedded development for robots."
+}

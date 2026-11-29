@@ -5,7 +5,11 @@ authors: [Shizhe Diao, Rui Pan, Hanze Dong, KaShun Shum, Jipeng Zhang, Wei Xiong
 venue: NAACL 2024
 venueType: demo
 year: 2024
+date: "2024-06"
+coFirstAuthors: [Shizhe Diao, Rui Pan, Hanze Dong]
 status: published
+citations: 86
+selected: true
 featuredImage: /paperFigures/LMFlow.png
 keywords: [Toolkit, Infra, Best Demo Paper]
 links:

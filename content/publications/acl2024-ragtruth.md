@@ -1,11 +1,14 @@
 ---
 id: acl2024-ragtruth
 title: "RAGTruth: A Hallucination Corpus for Developing Trustworthy Retrieval-Augmented Language Models"
-authors: [Yuanhao Wu, Juno Zhu, Siliang Xu, Kashun Shum, Cheng Niu, Randy Zhong, Juntong Song, Tong Zhang]
+authors: [Yuanhao Wu, Juno Zhu, Siliang Xu, KaShun Shum, Cheng Niu, Randy Zhong, Juntong Song, Tong Zhang]
 venue: ACL 2024
 venueType: conference
 year: 2024
+date: "2024-08"
 status: published
+citations: 709
+selected: true
 featuredImage: /paperFigures/RagTruth.jpg
 keywords: [Hallucination, RAG, Benchmark]
 links:

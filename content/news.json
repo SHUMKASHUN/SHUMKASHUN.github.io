@@ -1,5 +1,89 @@
 [
   {
+    "type": "news",
+    "badge": "Milestone",
+    "icon": "FaBolt",
+    "iconColor": "red.400",
+    "title": "Joined NVIDIA as a Research Scientist Intern",
+    "description": "Joined the Nemotron Pre-training Team in Santa Clara, working on code-execution and world-model trace synthesis for pre- and mid-training.",
+    "date": "May 2026",
+    "sortDate": "2026-05-01",
+    "links": []
+  },
+  {
+    "type": "news",
+    "badge": "Milestone",
+    "icon": "FaBolt",
+    "iconColor": "red.400",
+    "title": "Joined Qwen Team as a Research Scientist Intern",
+    "description": "Joined Qwen Team, Alibaba in Beijing, working on post-training (SFT & RL) for agentic coding with Binyuan Hui.",
+    "date": "April 2025",
+    "sortDate": "2025-04-24",
+    "links": []
+  },
+  {
+    "type": "publication",
+    "badge": "Publication",
+    "icon": "FaFileAlt",
+    "iconColor": "blue.400",
+    "title": "1 paper accepted to NeurIPS 2026",
+    "description": "Are Agents Ready to Teach? A Multi-Stage Benchmark for Real-World Teaching Workflows.",
+    "date": "September 2026",
+    "sortDate": "2026-09-25",
+    "links": [
+      {
+        "text": "Paper",
+        "url": "https://arxiv.org/abs/2605.14322",
+        "icon": "FaFilePdf"
+      }
+    ],
+    "detailItems": [
+      {
+        "title": "Are Agents Ready to Teach? A Multi-Stage Benchmark for Real-World Teaching Workflows",
+        "shortLabel": "TeachArena",
+        "summary": "A source-grounded benchmark of 354 tasks for language agents in real-world teaching workflows.",
+        "links": [
+          {
+            "text": "Paper",
+            "url": "https://arxiv.org/abs/2605.14322",
+            "icon": "FaFilePdf"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "release",
+    "badge": "1 technical report",
+    "icon": "FaFileAlt",
+    "iconColor": "blue.400",
+    "title": "Nemotron 3.5 Technical Report released",
+    "description": "Nemotron 3.5 Super and Lightning: open, efficient MoE hybrid Mamba-Transformer models for agentic AI.",
+    "date": "October 2026",
+    "sortDate": "2026-10-28",
+    "links": [
+      {
+        "text": "Paper",
+        "url": "https://arxiv.org/abs/2610.38095",
+        "icon": "FaFilePdf"
+      }
+    ],
+    "detailItems": [
+      {
+        "title": "Nemotron 3.5 Super and Lightning: Open, Efficient Mixture-of-Experts Hybrid Mamba-Transformer Models for Agentic AI",
+        "shortLabel": "Nemotron 3.5",
+        "summary": "Open Mixture-of-Experts hybrid Mamba-Transformer models (120B-A12B and 30B-A3B) for reasoning, long-context and agentic workloads.",
+        "links": [
+          {
+            "text": "Paper",
+            "url": "https://arxiv.org/abs/2610.38095",
+            "icon": "FaFilePdf"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "type": "publication",
     "badge": "Publication",
     "icon": "FaFileAlt",
@@ -9,7 +93,11 @@
     "date": "January 2026",
     "sortDate": "2026-01-26",
     "links": [
-      { "text": "Paper", "url": "https://arxiv.org/abs/2512.21919", "icon": "FaFilePdf" }
+      {
+        "text": "Paper",
+        "url": "https://arxiv.org/abs/2512.21919",
+        "icon": "FaFilePdf"
+      }
     ],
     "detailItems": [
       {
@@ -17,7 +105,11 @@
         "shortLabel": "SWE-RM",
         "summary": "Execution-free reward modeling for software engineering agents with strong test-time scaling and RL performance.",
         "links": [
-          { "text": "Paper", "url": "https://arxiv.org/abs/2512.21919", "icon": "FaFilePdf" }
+          {
+            "text": "Paper",
+            "url": "https://arxiv.org/abs/2512.21919",
+            "icon": "FaFilePdf"
+          }
         ]
       }
     ]
@@ -32,9 +124,21 @@
     "date": "March 2026",
     "sortDate": "2026-03-01",
     "links": [
-      { "text": "Paper", "url": "https://arxiv.org/abs/2603.00729", "icon": "FaFilePdf" },
-      { "text": "GitHub", "url": "https://github.com/QwenLM/Qwen3-Coder", "icon": "FaGithub" },
-      { "text": "Blog", "url": "https://qwen.ai/blog?id=qwen3-coder-next", "icon": "FaExternalLinkAlt" }
+      {
+        "text": "Paper",
+        "url": "https://arxiv.org/abs/2603.00729",
+        "icon": "FaFilePdf"
+      },
+      {
+        "text": "GitHub",
+        "url": "https://github.com/QwenLM/Qwen3-Coder",
+        "icon": "FaGithub"
+      },
+      {
+        "text": "Blog",
+        "url": "https://qwen.ai/blog?id=qwen3-coder-next",
+        "icon": "FaExternalLinkAlt"
+      }
     ],
     "detailItems": [
       {
@@ -42,9 +146,21 @@
         "shortLabel": "Qwen3-Coder-Next",
         "summary": "An open-weight coding-agent technical report with large-scale agentic training and reinforcement learning.",
         "links": [
-          { "text": "Paper", "url": "https://arxiv.org/abs/2603.00729", "icon": "FaFilePdf" },
-          { "text": "GitHub", "url": "https://github.com/QwenLM/Qwen3-Coder", "icon": "FaGithub" },
-          { "text": "Blog", "url": "https://qwen.ai/blog?id=qwen3-coder-next", "icon": "FaExternalLinkAlt" }
+          {
+            "text": "Paper",
+            "url": "https://arxiv.org/abs/2603.00729",
+            "icon": "FaFilePdf"
+          },
+          {
+            "text": "GitHub",
+            "url": "https://github.com/QwenLM/Qwen3-Coder",
+            "icon": "FaGithub"
+          },
+          {
+            "text": "Blog",
+            "url": "https://qwen.ai/blog?id=qwen3-coder-next",
+            "icon": "FaExternalLinkAlt"
+          }
         ]
       }
     ]
@@ -59,9 +175,21 @@
     "date": "July 2025",
     "sortDate": "2025-07-01",
     "links": [
-      { "text": "GitHub", "url": "https://github.com/QwenLM/Qwen3-Coder", "icon": "FaGithub" },
-      { "text": "Blog", "url": "https://qwen.ai/blog?id=qwen3-coder", "icon": "FaExternalLinkAlt" },
-      { "text": "Model", "url": "https://huggingface.co/collections/Qwen/qwen3-coder", "icon": "FaRobot" }
+      {
+        "text": "GitHub",
+        "url": "https://github.com/QwenLM/Qwen3-Coder",
+        "icon": "FaGithub"
+      },
+      {
+        "text": "Blog",
+        "url": "https://qwen.ai/blog?id=qwen3-coder",
+        "icon": "FaExternalLinkAlt"
+      },
+      {
+        "text": "Model",
+        "url": "https://huggingface.co/collections/Qwen/qwen3-coder",
+        "icon": "FaRobot"
+      }
     ],
     "detailItems": [
       {
@@ -69,9 +197,21 @@
         "shortLabel": "Qwen3-Coder-Max/Flash",
         "summary": "Qwen3-Coder-Max and Qwen3-Coder-Flash are released for coding and agentic programming workflows.",
         "links": [
-          { "text": "GitHub", "url": "https://github.com/QwenLM/Qwen3-Coder", "icon": "FaGithub" },
-          { "text": "Blog", "url": "https://qwen.ai/blog?id=qwen3-coder", "icon": "FaExternalLinkAlt" },
-          { "text": "Model", "url": "https://huggingface.co/collections/Qwen/qwen3-coder", "icon": "FaRobot" }
+          {
+            "text": "GitHub",
+            "url": "https://github.com/QwenLM/Qwen3-Coder",
+            "icon": "FaGithub"
+          },
+          {
+            "text": "Blog",
+            "url": "https://qwen.ai/blog?id=qwen3-coder",
+            "icon": "FaExternalLinkAlt"
+          },
+          {
+            "text": "Model",
+            "url": "https://huggingface.co/collections/Qwen/qwen3-coder",
+            "icon": "FaRobot"
+          }
         ]
       }
     ]
@@ -86,8 +226,16 @@
     "date": "June 2025",
     "sortDate": "2025-06-01",
     "links": [
-      { "text": "Paper", "url": "https://arxiv.org/abs/2503.00808", "icon": "FaFilePdf" },
-      { "text": "GitHub", "url": "https://github.com/hkust-nlp/PreSelect", "icon": "FaGithub" }
+      {
+        "text": "Paper",
+        "url": "https://arxiv.org/abs/2503.00808",
+        "icon": "FaFilePdf"
+      },
+      {
+        "text": "GitHub",
+        "url": "https://github.com/hkust-nlp/PreSelect",
+        "icon": "FaGithub"
+      }
     ],
     "detailItems": [
       {
@@ -95,8 +243,16 @@
         "shortLabel": "PreSelect",
         "summary": "A lightweight data selection method that uses predictive signals to choose effective pre-training data.",
         "links": [
-          { "text": "Paper", "url": "https://arxiv.org/abs/2503.00808", "icon": "FaFilePdf" },
-          { "text": "GitHub", "url": "https://github.com/hkust-nlp/PreSelect", "icon": "FaGithub" }
+          {
+            "text": "Paper",
+            "url": "https://arxiv.org/abs/2503.00808",
+            "icon": "FaFilePdf"
+          },
+          {
+            "text": "GitHub",
+            "url": "https://github.com/hkust-nlp/PreSelect",
+            "icon": "FaGithub"
+          }
         ]
       }
     ]
@@ -111,8 +267,16 @@
     "date": "September 2024",
     "sortDate": "2024-09-01",
     "links": [
-      { "text": "Paper", "url": "https://arxiv.org/abs/2408.12168", "icon": "FaFilePdf" },
-      { "text": "GitHub", "url": "https://github.com/SHUMKASHUN/FIRST", "icon": "FaGithub" }
+      {
+        "text": "Paper",
+        "url": "https://arxiv.org/abs/2408.12168",
+        "icon": "FaFilePdf"
+      },
+      {
+        "text": "GitHub",
+        "url": "https://github.com/SHUMKASHUN/FIRST",
+        "icon": "FaGithub"
+      }
     ],
     "detailItems": [
       {
@@ -120,8 +284,16 @@
         "shortLabel": "FIRST",
         "summary": "An efficient trustworthy distillation method for improving the reliability of large language models.",
         "links": [
-          { "text": "Paper", "url": "https://arxiv.org/abs/2408.12168", "icon": "FaFilePdf" },
-          { "text": "GitHub", "url": "https://github.com/SHUMKASHUN/FIRST", "icon": "FaGithub" }
+          {
+            "text": "Paper",
+            "url": "https://arxiv.org/abs/2408.12168",
+            "icon": "FaFilePdf"
+          },
+          {
+            "text": "GitHub",
+            "url": "https://github.com/SHUMKASHUN/FIRST",
+            "icon": "FaGithub"
+          }
         ]
       }
     ]
@@ -158,9 +330,21 @@
     "date": "May 2024",
     "sortDate": "2024-05-01",
     "links": [
-      { "text": "Paper", "url": "https://arxiv.org/abs/2401.00396", "icon": "FaFilePdf" },
-      { "text": "GitHub", "url": "https://github.com/ParticleMedia/RAGTruth", "icon": "FaGithub" },
-      { "text": "Paper", "url": "https://arxiv.org/abs/2311.08364", "icon": "FaFilePdf" }
+      {
+        "text": "Paper",
+        "url": "https://arxiv.org/abs/2401.00396",
+        "icon": "FaFilePdf"
+      },
+      {
+        "text": "GitHub",
+        "url": "https://github.com/ParticleMedia/RAGTruth",
+        "icon": "FaGithub"
+      },
+      {
+        "text": "Paper",
+        "url": "https://arxiv.org/abs/2311.08364",
+        "icon": "FaFilePdf"
+      }
     ],
     "detailItems": [
       {
@@ -168,8 +352,16 @@
         "shortLabel": "RAGTruth",
         "summary": "A word-level hallucination corpus for evaluating and improving trustworthy retrieval-augmented language models.",
         "links": [
-          { "text": "Paper", "url": "https://arxiv.org/abs/2401.00396", "icon": "FaFilePdf" },
-          { "text": "GitHub", "url": "https://github.com/ParticleMedia/RAGTruth", "icon": "FaGithub" }
+          {
+            "text": "Paper",
+            "url": "https://arxiv.org/abs/2401.00396",
+            "icon": "FaFilePdf"
+          },
+          {
+            "text": "GitHub",
+            "url": "https://github.com/ParticleMedia/RAGTruth",
+            "icon": "FaGithub"
+          }
         ]
       },
       {
@@ -177,8 +369,16 @@
         "shortLabel": "Plum",
         "summary": "A metaheuristic approach to prompt learning that works in both white-box and black-box settings.",
         "links": [
-          { "text": "Paper", "url": "https://arxiv.org/abs/2311.08364", "icon": "FaFilePdf" },
-          { "text": "GitHub", "url": "https://github.com/research4pan/Plum", "icon": "FaGithub" }
+          {
+            "text": "Paper",
+            "url": "https://arxiv.org/abs/2311.08364",
+            "icon": "FaFilePdf"
+          },
+          {
+            "text": "GitHub",
+            "url": "https://github.com/research4pan/Plum",
+            "icon": "FaGithub"
+          }
         ]
       }
     ]
@@ -194,8 +394,16 @@
     "date": "March 2024",
     "sortDate": "2024-03-01",
     "links": [
-      { "text": "Paper", "url": "https://arxiv.org/abs/2306.12420", "icon": "FaFilePdf" },
-      { "text": "GitHub", "url": "https://github.com/OptimalScale/LMFlow", "icon": "FaGithub" }
+      {
+        "text": "Paper",
+        "url": "https://arxiv.org/abs/2306.12420",
+        "icon": "FaFilePdf"
+      },
+      {
+        "text": "GitHub",
+        "url": "https://github.com/OptimalScale/LMFlow",
+        "icon": "FaGithub"
+      }
     ],
     "detailItems": [
       {
@@ -203,8 +411,16 @@
         "shortLabel": "LMFlow",
         "summary": "An extensible toolkit for fine-tuning and inference of large foundation models with modular training pipelines.",
         "links": [
-          { "text": "Paper", "url": "https://arxiv.org/abs/2306.12420", "icon": "FaFilePdf" },
-          { "text": "GitHub", "url": "https://github.com/OptimalScale/LMFlow", "icon": "FaGithub" }
+          {
+            "text": "Paper",
+            "url": "https://arxiv.org/abs/2306.12420",
+            "icon": "FaFilePdf"
+          },
+          {
+            "text": "GitHub",
+            "url": "https://github.com/OptimalScale/LMFlow",
+            "icon": "FaGithub"
+          }
         ]
       }
     ]
@@ -219,8 +435,16 @@
     "date": "October 2023",
     "sortDate": "2023-10-01",
     "links": [
-      { "text": "Paper", "url": "https://arxiv.org/abs/2302.12822", "icon": "FaFilePdf" },
-      { "text": "GitHub", "url": "https://github.com/SHUMKASHUN/Automate-CoT", "icon": "FaGithub" }
+      {
+        "text": "Paper",
+        "url": "https://arxiv.org/abs/2302.12822",
+        "icon": "FaFilePdf"
+      },
+      {
+        "text": "GitHub",
+        "url": "https://github.com/SHUMKASHUN/Automate-CoT",
+        "icon": "FaGithub"
+      }
     ],
     "detailItems": [
       {
@@ -228,8 +452,16 @@
         "shortLabel": "Automate-CoT",
         "summary": "A method for automatically augmenting and selecting chain-of-thought prompts from labeled data.",
         "links": [
-          { "text": "Paper", "url": "https://arxiv.org/abs/2302.12822", "icon": "FaFilePdf" },
-          { "text": "GitHub", "url": "https://github.com/SHUMKASHUN/Automate-CoT", "icon": "FaGithub" }
+          {
+            "text": "Paper",
+            "url": "https://arxiv.org/abs/2302.12822",
+            "icon": "FaFilePdf"
+          },
+          {
+            "text": "GitHub",
+            "url": "https://github.com/SHUMKASHUN/Automate-CoT",
+            "icon": "FaGithub"
+          }
         ]
       }
     ]

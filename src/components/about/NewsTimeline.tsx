@@ -591,6 +591,7 @@ const NewsTimeline: React.FC<NewsTimelineProps> = ({ news, showHeader: _showHead
           {news.map((item, index) => (
             <Box
               key={index}
+              fontFamily="body"
               borderBottom={`1px dotted ${termBorder}`}
               role="group"
               onMouseEnter={() => setHoveredItem(index)}

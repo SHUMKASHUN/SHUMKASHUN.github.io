@@ -5,7 +5,11 @@ authors: [KaShun Shum, Minrui Xu, Jianshu Zhang, Zixin Chen, Shizhe Diao, Hanze 
 venue: EMNLP 2024
 venueType: conference
 year: 2024
+coFirstAuthors: [KaShun Shum, Minrui Xu, Jianshu Zhang]
+date: "2024-11"
 status: published
+citations: 20
+selected: true
 featuredImage: /paperFigures/FIRST.png
 keywords: [Trustworthy LLM, Knowledge Distillation, Efficient Post-training]
 links:

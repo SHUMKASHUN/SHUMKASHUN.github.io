@@ -1,11 +1,13 @@
 ---
 id: acl2021-tilgan
 title: "TILGAN: transformer-based implicit latent GAN for diverse and coherent text generation"
-authors: [Shizhe Diao, Xinwei Shen, Kashun Shum, Yan Song, Tong Zhang]
+authors: [Shizhe Diao, Xinwei Shen, KaShun Shum, Yan Song, Tong Zhang]
 venue: ACL 2021
 venueType: conference
 year: 2021
+date: "2021-08"
 status: published
+citations: 44
 featuredImage: /paperFigures/TILGAN.png
 keywords: [Text Generation, GAN]
 links:

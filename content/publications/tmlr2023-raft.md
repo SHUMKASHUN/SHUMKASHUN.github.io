@@ -1,11 +1,14 @@
 ---
 id: tmlr2023-raft
 title: "RAFT: Reward rAnked FineTuning for Generative Foundation Model Alignment"
-authors: [Hanze Dong, Wei Xiong, Deepanshu Goyal, Rui Pan, Shizhe Diao, Jipeng Zhang, Kashun Shum, Tong Zhang]
+authors: [Hanze Dong, Wei Xiong, Deepanshu Goyal, Yihan Zhang, Winnie Chow, Rui Pan, Shizhe Diao, Jipeng Zhang, KaShun Shum, Tong Zhang]
 venue: TMLR 2023
 venueType: journal
 year: 2023
+coFirstAuthors: [Hanze Dong, Wei Xiong]
+date: "2023-11"
 status: published
+citations: 920
 featuredImage: /paperFigures/Raft.png
 keywords: [RLHF]
 links:

@@ -4,10 +4,12 @@ import {
   Image, Link, useColorMode, useBreakpointValue,
 } from '@chakra-ui/react'
 import { keyframes } from '@emotion/react'
-import { FaChevronDown } from 'react-icons/fa'
+import { FaChevronDown, FaTrophy } from 'react-icons/fa'
 import { useTranslation } from 'react-i18next'
 import type { RoleType } from '../types'
 import { highlightData } from '../utils/highlightData'
+import { withBase } from '../utils/asset'
+import { formatEducationPeriod, formatMonthRange } from '../utils/period'
 import { useLocalizedData } from '@/hooks/useLocalizedData'
 import { terminalPalette } from '@/config/theme'
 
@@ -33,37 +35,13 @@ const roleTypeConfig: Record<RoleType, { labelKey: string; color: (dk: boolean) 
 
 /* ── Logos helper ────────────────────────────────────────────── */
 const getIconUrl = (url?: string, company?: string, logos?: Record<string, string>) => {
-  if (company && logos?.[company]) return logos[company]
+  const logo = company && logos?.[company]
+  if (logo) return logo.startsWith('/') ? withBase(logo) : logo
   if (url) {
     try { return `https://www.google.com/s2/favicons?domain=${new URL(url).hostname}&sz=64` }
     catch { /* fall through */ }
   }
   return null
-}
-
-/* ── Helpers ────────────────────────────────────────────────────── */
-// fmtDate is called inside the component where t() is available
-const fmtDateFn = (v: string | undefined, presentLabel: string) => {
-  if (!v) return presentLabel
-  if (v.toLowerCase() === 'present') return presentLabel
-  const d = new Date(v)
-  if (Number.isNaN(d.getTime())) return v
-  return d.toLocaleDateString('en-US', { month: 'short', year: 'numeric' })
-}
-
-const fmtEducationDate = (v?: string) => {
-  if (!v) return ''
-  const d = new Date(v)
-  if (Number.isNaN(d.getTime())) return v
-  return d.toLocaleDateString('en-US', { month: 'short', year: 'numeric' }).replace(' ', '. ')
-}
-
-const fmtEducationRange = (start?: string, end?: string) => {
-  if (!start && !end) return ''
-  const startLabel = fmtEducationDate(start)
-  const endLabel = !end ? 'Present' : end.toLowerCase() === 'present' ? 'Present' : fmtEducationDate(end)
-  if (!startLabel) return endLabel
-  return `${startLabel} - ${endLabel}`
 }
 
 /* ── Component ─────────────────────────────────────────────────── */
@@ -77,7 +55,6 @@ const Experience: React.FC<ExperienceProps> = ({ embedded = false }) => {
   const isMobile = useBreakpointValue({ base: true, md: false })
   const { t } = useTranslation()
   const { experienceTimeline, experience: experienceData, institutionLogos, siteOwner } = useLocalizedData()
-  const fmtDate = (v?: string) => fmtDateFn(v, t('experience.present'))
 
   const [filter, setFilter] = useState<FilterType>('all')
   const [expandedItems, setExpandedItems] = useState<Record<string, boolean>>({})
@@ -126,7 +103,7 @@ const Experience: React.FC<ExperienceProps> = ({ embedded = false }) => {
   const grouped = useMemo(() => {
     const map = new Map<string, typeof filtered>()
     for (const e of filtered) {
-      const key = e.isCurrent ? 'Present' : new Date(e.end!).getFullYear().toString()
+      const key = e.isCurrent ? 'Present' : new Date(e.end!).getUTCFullYear().toString()
       const list = map.get(key) ?? []
       list.push(e)
       map.set(key, list)
@@ -280,7 +257,7 @@ const Experience: React.FC<ExperienceProps> = ({ embedded = false }) => {
           </Flex>
 
           {/* Education */}
-          <Box px={[3, 5]} py={3} bg={termBg} borderBottom={`1px solid ${termBorder}`}>
+          <Box px={[3, 5]} py={3} bg={termBg} fontFamily="body" borderBottom={`1px solid ${termBorder}`}>
             <Flex align="center" gap={2} mb={2.5}>
               <Box w="14px" h="3px" borderRadius="full" bg={termCommand} />
               <Text fontSize="xs" fontWeight="bold" color={termInfo} letterSpacing="0.06em">{t('experience.education')}</Text>
@@ -288,8 +265,8 @@ const Experience: React.FC<ExperienceProps> = ({ embedded = false }) => {
             </Flex>
             <VStack align="stretch" spacing={1.5} pl={1}>
               {education.map(edu => {
-                const logo = institutionLogos[edu.institution]
-                const period = fmtEducationRange(edu.start, edu.end) || edu.year
+                const logo = getIconUrl(undefined, edu.institution, institutionLogos)
+                const period = formatEducationPeriod(edu, t('experience.present'))
                 return (
                   <Box key={edu.course} py={2.5} borderBottom={`1px dotted ${termBorder}`} _last={{ borderBottom: 'none' }}>
                     <Flex gap={3} align="flex-start">
@@ -348,6 +325,7 @@ const Experience: React.FC<ExperienceProps> = ({ embedded = false }) => {
           <Flex
             px={[3, 5]} py={2}
             bg={termBg}
+            fontFamily="body"
             borderBottom={`1px solid ${termBorder}`}
             gap={1.5}
             align="center"
@@ -377,7 +355,7 @@ const Experience: React.FC<ExperienceProps> = ({ embedded = false }) => {
           </Flex>
 
           {/* ── Experience list ───────────────────────────── */}
-          <Box bg={termBg} color={termText}>
+          <Box bg={termBg} color={termText} fontFamily="body">
             {grouped.map(group => (
               <Box key={group.year}>
                 {/* Year heading */}
@@ -417,6 +395,7 @@ const Experience: React.FC<ExperienceProps> = ({ embedded = false }) => {
                   const rtCfg = roleTypeConfig[rt]
                   const rtColor = rtCfg.color(isDark)
                   const icon = getIconUrl(exp.companyUrl, exp.company, institutionLogos)
+                  const period = formatMonthRange(exp.start, exp.end, t('experience.present'))
 
                   return (
                     <Box
@@ -486,6 +465,28 @@ const Experience: React.FC<ExperienceProps> = ({ embedded = false }) => {
                             {exp.isCurrent && (
                               <Box w="6px" h="6px" borderRadius="full" bg={termSuccess} flexShrink={0} />
                             )}
+                            {exp.award && (
+                              <Link
+                                href={exp.award.url}
+                                isExternal
+                                title={exp.award.detail}
+                                onClick={e => e.stopPropagation()}
+                                display="inline-flex"
+                                alignItems="center"
+                                gap={1}
+                                fontSize="2xs"
+                                fontWeight="bold"
+                                color="var(--tag-milestone)"
+                                px={1.5}
+                                py="1px"
+                                borderRadius="sm"
+                                bg="var(--tag-milestone-bg)"
+                                _hover={{ textDecoration: 'none', filter: 'brightness(0.95)' }}
+                              >
+                                <Icon as={FaTrophy} boxSize="9px" />
+                                {exp.award.label}
+                              </Link>
+                            )}
                           </Flex>
 
                           {/* Company + location */}
@@ -510,7 +511,7 @@ const Experience: React.FC<ExperienceProps> = ({ embedded = false }) => {
                           {/* Date on mobile */}
                           {isMobile && (
                             <Text fontSize="2xs" color={termSecondary} mt={0.5}>
-                              {fmtDate(exp.start)} – {fmtDate(exp.end)}
+                              {period}
                             </Text>
                           )}
                         </Box>
@@ -518,7 +519,7 @@ const Experience: React.FC<ExperienceProps> = ({ embedded = false }) => {
                         {/* Period (desktop) */}
                         {!isMobile && (
                           <Text fontSize="xs" color={termSecondary} flexShrink={0} pt="2px" w="160px" textAlign="right">
-                            {fmtDate(exp.start)} – {fmtDate(exp.end)}
+                            {period}
                           </Text>
                         )}
 
@@ -547,6 +548,12 @@ const Experience: React.FC<ExperienceProps> = ({ embedded = false }) => {
                               {highlightData(exp.summary, hlc)}
                             </Text>
                           )}
+                          {exp.award?.detail && (
+                            <HStack fontSize="xs" spacing={2} mb={1.5} color="var(--tag-milestone)">
+                              <Icon as={FaTrophy} boxSize="10px" flexShrink={0} />
+                              <Text lineHeight="1.5">{exp.award.detail}</Text>
+                            </HStack>
+                          )}
                           <VStack align="stretch" spacing={1}>
                             {exp.highlights.map((line: string, i: number) => (
                               <HStack key={i} fontSize="xs" align="start" spacing={2}>
@@ -572,7 +579,7 @@ const Experience: React.FC<ExperienceProps> = ({ embedded = false }) => {
 
           {/* Academic Reviewing */}
           {reviewingItems.length > 0 && (
-            <Box px={[3, 5]} py={4} bg={termBg} borderTop={`1px solid ${termBorder}`}>
+            <Box px={[3, 5]} py={4} bg={termBg} fontFamily="body" borderTop={`1px solid ${termBorder}`}>
               <Flex align="center" gap={2} mb={3}>
                 <Box w="14px" h="3px" borderRadius="full" bg={tc.param} />
                 <Text fontSize="xs" fontWeight="bold" color={termInfo} letterSpacing="0.06em">{t('experience.academicReviewing')}</Text>
@@ -593,10 +600,16 @@ const Experience: React.FC<ExperienceProps> = ({ embedded = false }) => {
                           fontSize="xs"
                           borderRadius="full"
                           border="1px solid"
-                          borderColor={isDark ? 'whiteAlpha.150' : 'blackAlpha.100'}
+                          borderColor={item.role !== 'Reviewer' ? 'transparent' : isDark ? 'whiteAlpha.150' : 'blackAlpha.100'}
+                          bg={item.role !== 'Reviewer' ? 'var(--tag-milestone-bg)' : 'transparent'}
                           color={termCommand}
+                          fontWeight={item.role !== 'Reviewer' ? 'semibold' : 'normal'}
                         >
                           {item.venue.replace(/\s*\d{4}\s*/, ' ').trim()}
+                          {/* non-reviewer roles (e.g. Area Chair) are spelled out */}
+                          {item.role !== 'Reviewer' && (
+                            <Text as="span" color="var(--tag-milestone)"> · {item.role}</Text>
+                          )}
                         </Text>
                       ))}
                     </HStack>

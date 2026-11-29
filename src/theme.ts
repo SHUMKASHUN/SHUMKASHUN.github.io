@@ -1,14 +1,19 @@
 import { extendTheme } from '@chakra-ui/react'
 
+const systemSans = '-apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif'
+
 const theme = extendTheme({
   config: {
     initialColorMode: 'light',
     useSystemColorMode: false,
   },
   fonts: {
-    body: '"SF Mono", Consolas, "Liberation Mono", Menlo, monospace',
-    heading: '"SF Mono", Consolas, "Liberation Mono", Menlo, monospace',
+    body: systemSans,
+    heading: systemSans,
     mono: '"SF Mono", Consolas, "Liberation Mono", Menlo, monospace',
+  },
+  sizes: {
+    page: '88rem',
   },
   styles: {
     global: {
@@ -57,7 +62,7 @@ const theme = extendTheme({
     Heading: {
       baseStyle: {
         fontWeight: '600',
-        color: 'var(--text-color)',
+        color: 'var(--heading-color)',
       },
     },
     Card: {
