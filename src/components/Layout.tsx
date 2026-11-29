@@ -38,7 +38,7 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
     <Box minH="100vh" w="full" className={colorMode === 'dark' ? 'dark-theme' : ''}>
       <Box
         as="nav"
-        py={4}
+        py={{ base: 2, lg: 4 }}
         borderBottom="1px solid"
         borderColor="var(--border-color)"
         position="sticky"
@@ -56,7 +56,7 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
           minH="40px"
         >
           {/* Mobile: hamburger */}
-          <Box display={{ base: 'block', md: 'none' }} position="absolute" left={4}>
+          <Box display={{ base: 'block', lg: 'none' }} position="absolute" left={2}>
             <IconButton
               aria-label={t('aria.openNav')}
               icon={isOpen ? <CloseIcon /> : <HamburgerIcon />}
@@ -66,10 +66,32 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
             />
           </Box>
 
+          {/* Mobile: name centered, theme toggle right */}
+          <ChakraLink
+            as="button"
+            display={{ base: 'block', lg: 'none' }}
+            onClick={() => scrollToSection('home')}
+            fontWeight="semibold"
+            fontSize="md"
+            color="var(--heading-color)"
+            _hover={{ textDecoration: 'none', color: 'var(--accent-color)' }}
+          >
+            KaShun Shum
+          </ChakraLink>
+          <Box display={{ base: 'block', lg: 'none' }} position="absolute" right={2}>
+            <IconButton
+              aria-label={t('aria.toggleColorMode')}
+              icon={colorMode === 'dark' ? <SunIcon /> : <MoonIcon />}
+              onClick={toggleColorMode}
+              variant="ghost"
+              color="var(--text-color)"
+            />
+          </Box>
+
           {/* Desktop: logo left */}
           <ChakraLink
             as="button"
-            display={{ base: 'none', md: 'flex' }}
+            display={{ base: 'none', lg: 'flex' }}
             alignItems="center"
             _hover={{ opacity: 0.85 }}
             transition="opacity 0.15s"
@@ -88,7 +110,7 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
           {/* Desktop nav (centered) */}
           <HStack
             spacing={8}
-            display={{ base: 'none', md: 'flex' }}
+            display={{ base: 'none', lg: 'flex' }}
             mx="auto"
             justify="center"
           >
@@ -115,7 +137,7 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
               )
             })}
           </HStack>
-          <HStack spacing={4} display={{ base: 'none', md: 'flex' }} position="absolute" right={4}>
+          <HStack spacing={4} display={{ base: 'none', lg: 'flex' }} position="absolute" right={4}>
             <IconButton
               aria-label={t('aria.toggleColorMode')}
               icon={colorMode === 'dark' ? <SunIcon /> : <MoonIcon />}

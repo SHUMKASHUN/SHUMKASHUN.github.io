@@ -276,7 +276,7 @@ const Experience: React.FC<ExperienceProps> = ({ embedded = false }) => {
                         <Box w="24px" h="24px" borderRadius="sm" bg={`${termCommand}20`} flexShrink={0} mt={0.5} />
                       )}
                       <Box flex="1" minW={0}>
-                        <Flex align="flex-start" gap={3}>
+                        <Flex align="flex-start" gap={[0, 3]} direction={['column', 'row']}>
                           <Box flex="1" minW={0}>
                             <Text color={termCommand} fontWeight="medium" fontSize="xs" lineHeight="1.4">
                               {edu.institution}
@@ -285,7 +285,7 @@ const Experience: React.FC<ExperienceProps> = ({ embedded = false }) => {
                               {edu.course}
                             </Text>
                           </Box>
-                          <Text color={termSecondary} fontSize="xs" flexShrink={0} textAlign="right" mt={0.5}>
+                          <Text color={termSecondary} fontSize="xs" flexShrink={0} textAlign={['left', 'right']} mt={0.5}>
                             {period}
                           </Text>
                         </Flex>

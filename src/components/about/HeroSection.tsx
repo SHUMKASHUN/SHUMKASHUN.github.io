@@ -1,4 +1,4 @@
-import { Box, VStack, Text, Image, HStack, Container, Stack, Link, Heading, Tooltip, Flex } from '@chakra-ui/react'
+import { Box, VStack, Text, Image, HStack, Container, Grid, GridItem, Link, Heading, Tooltip, Flex } from '@chakra-ui/react'
 import { motion } from 'framer-motion'
 import { withBase } from '@/utils/asset'
 import DynamicIcon from '../DynamicIcon'
@@ -28,20 +28,22 @@ const HeroSection = ({ title, avatar }: HeroSectionProps) => {
       mt={[2, 3, 4]}
     >
       <Container maxW="page" px={[2, 4, 8]}>
-        <Stack
-          direction={{ base: 'column', lg: 'row' }}
-          spacing={{ base: 5, lg: 7 }}
-          align={{ base: 'center', lg: 'start' }}
-          justify="space-between"
+        {/* Desktop: heading + details left, photo right. Phone: heading, photo, then details */}
+        <Grid
+          templateAreas={{ base: '"head" "photo" "details"', lg: '"head photo" "details photo"' }}
+          templateColumns={{ base: '1fr', lg: '1fr auto' }}
+          templateRows={{ lg: 'auto 1fr' }}
+          columnGap={7}
+          rowGap={{ base: 4, lg: 3 }}
         >
-          <VStack spacing={[2, 3]} align={['center', 'center', 'flex-start']} w="full" minW={0} flex="1">
+          <GridItem area="head" minW={0}>
             <Heading
               as="h1"
               fontSize={["lg", "xl", "3xl"]}
               fontWeight="bold"
               lineHeight="shorter"
               letterSpacing="-0.015em"
-              textAlign={["center", "center", "left"]}
+              textAlign={{ base: 'center', lg: 'left' }}
               w="full"
             >
               <Text as="span" aria-hidden="true" color="var(--muted-blue)" fontFamily="mono" fontSize="0.72em" mr={2}>
@@ -50,15 +52,18 @@ const HeroSection = ({ title, avatar }: HeroSectionProps) => {
               {t('hero.greeting')} {siteOwner.name.display}
             </Heading>
 
-            <Box w="full" borderTop="1px dashed" borderColor="var(--border-color)" />
+            <Box w="full" borderTop="1px dashed" borderColor="var(--border-color)" mt={[2, 3]} display={{ base: 'none', lg: 'block' }} />
+          </GridItem>
 
+          <GridItem area="details" minW={0}>
             <ProfileDetails
               education={experience.education.courses}
               experience={experienceTimeline}
               logos={institutionLogos}
             />
+          </GridItem>
 
-          </VStack>
+          <GridItem area="photo" justifySelf="center" alignSelf="start">
           <MotionBox
             flexShrink={0}
             initial={{ opacity: 0, scale: 0.95 }}
@@ -70,7 +75,7 @@ const HeroSection = ({ title, avatar }: HeroSectionProps) => {
                 src={withBase(`images/${avatar}`)}
                 alt={title}
                 borderRadius="xl"
-                boxSize={["150px", "180px", "220px"]}
+                boxSize={["132px", "160px", "160px", "220px"]}
                 objectFit="cover"
               />
               {/* Social icons row below avatar */}
@@ -138,7 +143,8 @@ const HeroSection = ({ title, avatar }: HeroSectionProps) => {
               )}
             </VStack>
           </MotionBox>
-        </Stack>
+          </GridItem>
+        </Grid>
 
         <Box w="full" id="research" scrollMarginTop="88px" mt={[6, 8, 10]}>
           <Flex align="center" gap={3} mb={[3, 4]}>
