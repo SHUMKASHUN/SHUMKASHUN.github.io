@@ -8,9 +8,10 @@ import { useTranslation } from 'react-i18next'
 
 interface LayoutProps {
   children: React.ReactNode
+  page?: 'home' | 'life'
 }
 
-const Layout: React.FC<LayoutProps> = ({ children }) => {
+const Layout: React.FC<LayoutProps> = ({ children, page = 'home' }) => {
   const { colorMode, toggleColorMode } = useColorMode()
   const { isOpen, onOpen, onClose } = useDisclosure()
   const { t } = useTranslation()
@@ -22,10 +23,25 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
     { id: 'publications', label: t('nav.publications') },
     { id: 'journey', label: t('nav.experience') },
     { id: 'awards', label: t('about.awardsAndHonors') },
+    { id: 'life', label: t('nav.life') },
   ]
 
   const scrollToSection = (id: string) => {
     onClose()
+    if (id === 'life') {
+      if (page !== 'life') window.location.hash = '#/life'
+      else window.scrollTo({ top: 0, behavior: 'smooth' })
+      return
+    }
+    if (page !== 'home') {
+      // Leave the Life page; App scrolls to the section once Home has rendered
+      window.location.hash = `#/${id}`
+      return
+    }
+    scrollToId(id)
+  }
+
+  const scrollToId = (id: string) => {
     const target = document.getElementById(id)
     if (!target) return
     const nav = document.querySelector('nav')
@@ -120,11 +136,11 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
                   as="button"
                   key={item.id}
                   onClick={() => scrollToSection(item.id)}
-                  color="var(--text-color)"
+                  color={item.id === 'life' && page === 'life' ? 'var(--accent-color)' : 'var(--text-color)'}
+                  fontWeight={item.id === 'life' && page === 'life' ? 600 : 400}
                   textDecoration="none"
                   pb="2px"
                   fontSize="1rem"
-                  fontWeight="400"
                   transition="color 0.2s ease"
                   _focus={{ boxShadow: 'none' }}
                   _hover={{

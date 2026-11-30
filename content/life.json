@@ -1,0 +1,141 @@
+{
+  "heading": "Life",
+  "chapters": [
+    {
+      "id": "robomaster",
+      "title": "RoboMaster",
+      "subtitle": "HKUST ENTERPRIZE",
+      "description": "We build different robots from scratch at HKUST ENTERPRIZE team for RoboMaster National Competition.",
+      "layout": "mosaic",
+      "photos": [
+        {
+          "src": "life/rm-arena.jpg",
+          "caption": "Match day in the RoboMaster arena"
+        },
+        {
+          "src": "life/rm-mvp.jpg",
+          "caption": "MVP · R&D representative",
+          "pos": "top"
+        },
+        {
+          "src": "life/rm-robot-red.jpg",
+          "caption": "Our robot, lights on"
+        },
+        {
+          "src": "life/rm-team-2019.jpg",
+          "caption": "The ENTERPRIZE team"
+        },
+        {
+          "src": "life/rm-award.jpg",
+          "caption": "Grand Prize, RoboMaster 2019"
+        },
+        {
+          "src": "life/rm-pit.jpg",
+          "caption": "Team huddle"
+        },
+        {
+          "src": "life/rm-robot-stage.jpg",
+          "caption": "Our robot and its operators"
+        },
+        {
+          "src": "life/rm-pass-card.jpg",
+          "caption": "Final tournament pass card"
+        }
+      ]
+    },
+    {
+      "id": "hackathon",
+      "title": "Kerry Logistics Hackathon",
+      "subtitle": "1st place · 2019",
+      "description": "Drone competition for smart warehouses.",
+      "layout": "mosaic",
+      "photos": [
+        {
+          "src": "life/hack-cheque.jpg",
+          "caption": "1st place, HK$50,000"
+        },
+        {
+          "src": "life/hack-pitch.jpg",
+          "caption": "Pitching our drone idea"
+        },
+        {
+          "src": "life/hack-team.jpg",
+          "caption": "The team"
+        }
+      ]
+    },
+    {
+      "id": "coffee",
+      "title": "Latte art",
+      "description": "My favourite way to start a morning: dialing in a shot and pouring a pattern.",
+      "layout": "circles",
+      "photos": [
+        {
+          "src": "life/coffee-pegasus.jpg",
+          "caption": "Pegasus"
+        },
+        {
+          "src": "life/coffee-swan.jpg",
+          "caption": "Swan"
+        },
+        {
+          "src": "life/coffee-sipping.jpg",
+          "caption": "With Liang Fan"
+        },
+        {
+          "src": "life/coffee-pitcher.jpg",
+          "caption": "Signed latte art pitcher"
+        }
+      ]
+    },
+    {
+      "id": "dog",
+      "title": "My dog",
+      "subtitle": "Best friend",
+      "layout": "polaroid",
+      "photos": [
+        {
+          "src": "life/dog-puppy.jpg",
+          "caption": "Puppy in a bag"
+        },
+        {
+          "src": "life/dog-grown.jpg",
+          "caption": "All grown up"
+        }
+      ]
+    },
+    {
+      "id": "internships",
+      "title": "On the road",
+      "subtitle": "Internships",
+      "description": "Badges collected along the way.",
+      "layout": "strip",
+      "photos": [
+        {
+          "src": "life/intern-nvidia-badge.jpg",
+          "caption": "NVIDIA · Santa Clara · 2026",
+          "extra": [
+            {
+              "src": "life/intern-nvidia-welcome.jpg",
+              "caption": "NVIDIA intern welcome kit"
+            }
+          ]
+        },
+        {
+          "src": "life/intern-alibaba-badge.jpg",
+          "caption": "Qwen Team, Alibaba · 2025"
+        },
+        {
+          "src": "life/intern-baidu-badge.jpg",
+          "caption": "Baidu · Beijing · 2021",
+          "extra": [
+            {
+              "src": "life/intern-baidu-campus.jpg",
+              "caption": "Baidu campus, Beijing"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
