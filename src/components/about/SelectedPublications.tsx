@@ -15,17 +15,22 @@ const sortPubs = (a: Publication, b: Publication) =>
 const byDate = (a: Publication, b: Publication) =>
   (b.date ?? String(b.year)).localeCompare(a.date ?? String(a.year)) || sortPubs(a, b)
 
+const Owner = () => (
+  <Box as="span" fontWeight="semibold" color="var(--heading-color)" textDecoration="underline" textUnderlineOffset="2px">{OWNER}</Box>
+)
+
 const Authors = ({ pub }: { pub: Publication }) => {
-  if (pub.authorsNote) return <>{pub.authorsNote}</>
+  if (pub.authorsNote) {
+    const parts = pub.authorsNote.split(OWNER)
+    return <>{parts.map((s, i) => <Fragment key={i}>{i > 0 && <Owner />}{s}</Fragment>)}</>
+  }
   return (
     <>
       {/* names listed in coFirstAuthors get a superscript * (equal contribution) */}
       {pub.authors.map((a, i) => (
         <Fragment key={a + i}>
           {i > 0 && ', '}
-          {a === OWNER ? (
-            <Box as="span" fontWeight="semibold" color="var(--heading-color)" textDecoration="underline" textUnderlineOffset="2px">{a}</Box>
-          ) : a}
+          {a === OWNER ? <Owner /> : a}
           {pub.coFirstAuthors?.includes(a) && <sup title="Equal contribution">*</sup>}
         </Fragment>
       ))}

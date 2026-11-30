@@ -2,6 +2,7 @@
 id: arxiv2026-qwen3-coder-next
 title: "Qwen3-Coder-Next Technical Report"
 authors: [Ruisheng Cao, Mouxiang Chen, Jiawei Chen, Zeyu Cui, Yunlong Feng, Binyuan Hui, Yuheng Jing, Kaixin Li, Mingze Li, Junyang Lin, Zeyao Ma, KaShun Shum, Xuwu Wang, Jinxi Wei, Jiaxi Yang, Jiajun Zhang, Lei Zhang, Zongmeng Zhang, Wenting Zhao, Fan Zhou]
+authorsNote: "Qwen Team (20 equal core contributors, incl. KaShun Shum)"
 venue: arXiv 2026
 venueType: preprint
 year: 2026
